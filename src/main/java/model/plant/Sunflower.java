@@ -8,7 +8,7 @@ public class Sunflower extends Plant implements SunProducer {
 
     private double timer = 3.0;
 
-    public Sunflower(int row,int col,int centerX,int centerY){
+    public Sunflower(int row,int col,double centerX,double centerY){
         super(row,col,centerX,centerY,PlantType.SUNFLOWER,80.0);
     }
 

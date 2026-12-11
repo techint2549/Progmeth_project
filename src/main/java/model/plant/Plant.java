@@ -73,11 +73,11 @@ public abstract class Plant implements Damageable {
         return col;
     }
 
-    public int getCenterX() {
+    public double getCenterX() {
         return centerX;
     }
 
-    public int getCenterY() {
+    public double getCenterY() {
         return centerY;
     }
 

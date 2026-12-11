@@ -14,7 +14,7 @@ public class Peashooter extends Plant implements Attacker {
 
     private double cooldown = 0.0;
 
-    public Peashooter(int row,int col,int centerX,int centerY){
+    public Peashooter(int row,int col,double centerX,double centerY){
         super(row,col,centerX,centerY,PlantType.PEASHOOTER,100);
     }
 
