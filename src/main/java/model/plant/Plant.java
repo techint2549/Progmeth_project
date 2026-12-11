@@ -27,6 +27,7 @@ public abstract class Plant implements Damageable {
         this.centerY = centerY;
         this.type = type;
         this.maxHp = maxHp;
+        this.hp = maxHp;
     }
 
     public Optional<Pea> tryAttack(double deltaTime, List<Zombie> zombies) {
