@@ -1,6 +1,12 @@
 package model.plant;
 
 import model.Attacker;
+import model.projectile.NormalPea;
+import model.projectile.Pea;
+import model.zombie.Zombie;
+
+import java.util.List;
+import java.util.Optional;
 
 public class Peashooter extends Plant implements Attacker {
     private static final double DAMAGE = 22.0;
@@ -10,6 +16,21 @@ public class Peashooter extends Plant implements Attacker {
 
     public Peashooter(int row,int col,int centerX,int centerY){
         super(row,col,centerX,centerY,PlantType.PEASHOOTER,100);
+    }
+
+    @Override
+    public Optional<Pea> tryAttack(double deltaTime, List<Zombie> zombies) {
+        if (!isAlive()) {
+            return Optional.empty();
+        }
+        if (cooldown > 0.0) {
+            cooldown = Math.max(0.0, cooldown - deltaTime);
+        }
+        if (cooldown <= 0.0 && hasZombieInLane(zombies)) {
+            cooldown = INTERVAL;
+            return Optional.of(new NormalPea(getRow(), getCenterX() + 20.0, getCenterY() - 6.0, DAMAGE));
+        }
+        return Optional.empty();
     }
 
     @Override

@@ -1,7 +1,10 @@
 package model.plant;
 
 import model.Damageable;
+import model.projectile.Pea;
+import model.zombie.Zombie;
 
+import java.util.List;
 import java.util.Optional;
 
 public abstract class Plant implements Damageable {
@@ -9,21 +12,34 @@ public abstract class Plant implements Damageable {
     //row(0-4)
     private final int col;
     //col(0-8)
-    private final int centerX;
-    private final int centerY;
+    private final double centerX;
+    private final double centerY;
     private final PlantType type;
 
     protected double hp;
     protected final double maxHp;
 
 
-    protected Plant(int row,int col,int centerX,int centerY,PlantType type,double maxHp){
+    protected Plant(int row,int col,double centerX,double centerY,PlantType type,double maxHp){
         this.row = row;
         this.col = col;
         this.centerX = centerX;
         this.centerY = centerY;
         this.type = type;
         this.maxHp = maxHp;
+    }
+
+    public Optional<Pea> tryAttack(double deltaTime, List<Zombie> zombies) {
+        return Optional.empty();
+    }
+
+    protected boolean hasZombieInLane(List<Zombie> zombies) {
+        for (Zombie z : zombies) {
+            if (z.isAlive() && z.getRow() == row && z.getX() >= centerX - 15.0) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
