@@ -10,13 +10,17 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Loads and plays bundled WAV sound effects asynchronously from the classpath.
+ * Loads and plays bundled WAV sound effects with zero-latency pre-opened {@link Clip} pools.
  */
 public class SoundManager {
 
-    private final Map<String, byte[]> soundCache = new HashMap<>();
+    private static final int POOL_SIZE = 3;
+
+    private final Map<String, Clip[]> clipPools = new HashMap<>();
+    private final Map<String, AtomicInteger> poolIndices = new HashMap<>();
     private final ExecutorService audioExecutor = Executors.newCachedThreadPool(r -> {
         Thread t = new Thread(r, "pvz-audio");
         t.setDaemon(true);
@@ -24,6 +28,9 @@ public class SoundManager {
     });
     private boolean muted = false;
 
+    /**
+     * Preloads and pre-opens all game sound effects from the classpath.
+     */
     public SoundManager() {
         String[] keys = {"plant", "shoot", "freeze", "sun", "explode", "wave", "gameover", "victory"};
         for (String key : keys) {
@@ -32,44 +39,65 @@ public class SoundManager {
     }
 
     private void preload(String key) {
-        try (InputStream raw = getClass().getResourceAsStream("/resources/sounds/" + key + ".wav")) {
-            if (raw != null) {
-                soundCache.put(key, raw.readAllBytes());
+        try (InputStream raw = getClass().getResourceAsStream("/sounds/" + key + ".wav")) {
+            if (raw == null) {
+                return;
             }
+            byte[] data = raw.readAllBytes();
+            Clip[] pool = new Clip[POOL_SIZE];
+            for (int i = 0; i < POOL_SIZE; i++) {
+                try (AudioInputStream stream = AudioSystem.getAudioInputStream(
+                        new BufferedInputStream(new ByteArrayInputStream(data)))) {
+                    Clip clip = AudioSystem.getClip();
+                    clip.open(stream);
+                    pool[i] = clip;
+                }
+            }
+            clipPools.put(key, pool);
+            poolIndices.put(key, new AtomicInteger(0));
         } catch (Exception ignored) {
         }
     }
 
     /**
-     * Plays a preloaded sound effect on a background thread so rendering stays at 60 FPS.
+     * Plays a pre-opened sound effect asynchronously without blocking the JavaFX 60 FPS thread.
      *
      * @param key sound identifier
      */
     public void play(String key) {
-        if (muted || !soundCache.containsKey(key)) {
+        if (muted || !clipPools.containsKey(key)) {
             return;
         }
-        byte[] data = soundCache.get(key);
+        Clip[] pool = clipPools.get(key);
+        int idx = Math.floorMod(poolIndices.get(key).getAndIncrement(), pool.length);
+        Clip clip = pool[idx];
+        if (clip == null) {
+            return;
+        }
         audioExecutor.submit(() -> {
-            try (AudioInputStream stream = AudioSystem.getAudioInputStream(
-                    new BufferedInputStream(new ByteArrayInputStream(data)))) {
-                Clip clip = AudioSystem.getClip();
-                clip.open(stream);
-                clip.addLineListener(event -> {
-                    if (event.getType() == javax.sound.sampled.LineEvent.Type.STOP) {
-                        clip.close();
-                    }
-                });
+            synchronized (clip) {
+                if (clip.isRunning()) {
+                    clip.stop();
+                }
+                clip.flush();
+                clip.setFramePosition(0);
                 clip.start();
-            } catch (Exception ignored) {
             }
         });
     }
 
+    /**
+     * Returns whether audio playback is currently muted.
+     *
+     * @return {@code true} if muted
+     */
     public boolean isMuted() {
         return muted;
     }
 
+    /**
+     * Toggles mute state for all sound effects.
+     */
     public void toggleMute() {
         muted = !muted;
     }

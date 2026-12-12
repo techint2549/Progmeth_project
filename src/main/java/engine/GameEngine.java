@@ -130,13 +130,17 @@ public class GameEngine {
             }
         }
 
-        // 2. Spawn periodic sky suns
-        skySunTimer -= deltaTime;
-        if (skySunTimer <= 0.0) {
-            skySunTimer = SKY_SUN_INTERVAL;
-            double sx = 70.0 + random.nextDouble() * (grid.getWidthPixels() - 140.0);
-            double targetY = 70.0 + random.nextDouble() * (grid.getHeightPixels() - 120.0);
-            sunTokens.add(new SunToken(sx, 20.0, targetY, 25));
+        boolean waveActive = waveManager.isSpawning() || !zombies.isEmpty();
+
+        // 2. Spawn periodic sky suns (only while a wave is active)
+        if (waveActive) {
+            skySunTimer -= deltaTime;
+            if (skySunTimer <= 0.0) {
+                skySunTimer = SKY_SUN_INTERVAL;
+                double sx = 70.0 + random.nextDouble() * (grid.getWidthPixels() - 140.0);
+                double targetY = 70.0 + random.nextDouble() * (grid.getHeightPixels() - 120.0);
+                sunTokens.add(new SunToken(sx, 20.0, targetY, 25));
+            }
         }
 
         // 3. Auto-start wave 1 after brief prep time, or spawn scheduled zombies
@@ -157,7 +161,7 @@ public class GameEngine {
                 plantIt.remove();
                 continue;
             }
-            if (plant instanceof SunProducer producer && producer.updateSunProduction(deltaTime)) {
+            if (waveActive && plant instanceof SunProducer producer && producer.updateSunProduction(deltaTime)) {
                 sunTokens.add(new SunToken(
                         plant.getCenterX() + 10.0,
                         plant.getCenterY() - 15.0,
