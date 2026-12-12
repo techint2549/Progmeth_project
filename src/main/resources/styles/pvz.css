@@ -1,0 +1,94 @@
+.root {
+    -fx-background-color: #1b241a;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+.top-bar {
+    -fx-background-color: #2b1d12;
+    -fx-padding: 8 10 8 10;
+    -fx-border-color: #4a3520;
+    -fx-border-width: 0 0 2 0;
+}
+
+.sun-badge {
+    -fx-background-color: #3e2b18;
+    -fx-text-fill: #ffd93d;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 10 5 10;
+    -fx-background-radius: 8;
+    -fx-border-color: #eab308;
+    -fx-border-radius: 8;
+}
+
+.stat-badge {
+    -fx-background-color: #3e2b18;
+    -fx-text-fill: #f3f4f6;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 8 5 8;
+    -fx-background-radius: 8;
+    -fx-border-color: #5c4028;
+    -fx-border-radius: 8;
+}
+
+.ctrl-btn {
+    -fx-background-color: #374151;
+    -fx-text-fill: #f9fafb;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 8 5 8;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.ctrl-btn:hover {
+    -fx-background-color: #4b5563;
+}
+
+.seed-bar {
+    -fx-background-color: #362415;
+    -fx-padding: 8 14 8 14;
+    -fx-border-color: #5c4028;
+    -fx-border-width: 0 0 2 0;
+}
+
+.seed-btn {
+    -fx-background-color: #4e3620;
+    -fx-text-fill: #f9fafb;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 12 8 12;
+    -fx-background-radius: 8;
+    -fx-border-color: #7c5834;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+}
+
+.seed-btn:hover {
+    -fx-background-color: #63462a;
+}
+
+.seed-btn-selected {
+    -fx-background-color: #2e7d32;
+    -fx-border-color: #86efac;
+    -fx-border-width: 2;
+}
+
+.shovel-btn {
+    -fx-background-color: #7f1d1d;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 12 8 12;
+    -fx-background-radius: 8;
+    -fx-border-color: #f87171;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+}
+
+.shovel-btn-selected {
+    -fx-background-color: #dc2626;
+    -fx-border-color: #fef08a;
+    -fx-border-width: 2;
+}
