@@ -3,7 +3,9 @@ package model.projectile;
 import model.zombie.Zombie;
 
 import java.util.List;
-
+/**
+ * Abstract base class for projectiles fired rightward down a lawn lane.
+ */
 public abstract class Pea {
     private final int row;
     private double x;

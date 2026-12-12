@@ -6,6 +6,9 @@ import java.util.ArrayDeque;
 import java.util.Optional;
 import java.util.Queue;
 import java.util.Random;
+/**
+ * Manages the 5 escalating zombie waves and timed lane spawning.
+ */
 
 public class WaveManager {
     public static final int TOTAL_WAVES = 5;

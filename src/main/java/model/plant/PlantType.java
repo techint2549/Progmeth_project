@@ -1,4 +1,7 @@
 package model.plant;
+/**
+ * Enumerates all playable plant seed packets along with their Sun costs and recharge cooldowns.
+ */
 
 public enum PlantType {
     SUNFLOWER("Sunflower",50,4.0,"Generates +25 Sun"),

@@ -1,6 +1,9 @@
 package model.projectile;
 
 import model.zombie.Zombie;
+/**
+ * Frost pea projectile that deals damage and applies a slow effect to the hit zombie.
+ */
 
 public class FrozenPea extends Pea{
     private final double slowFactor;

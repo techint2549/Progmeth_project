@@ -4,6 +4,9 @@ import model.Attacker;
 import model.Damageable;
 import model.Slowable;
 import model.plant.Plant;
+/**
+ * Abstract base class for all zombies marching left across a single lawn lane.
+ */
 
 public abstract class Zombie implements Damageable, Attacker, Slowable {
     private final int row;

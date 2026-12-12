@@ -7,6 +7,9 @@ import model.zombie.Zombie;
 
 import java.util.List;
 import java.util.Optional;
+/**
+ * Offensive plant that fires standard peas down its lane whenever a zombie is ahead.
+ */
 
 public class Peashooter extends Plant implements Attacker {
     private static final double DAMAGE = 22.0;

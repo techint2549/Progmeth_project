@@ -1,4 +1,7 @@
 package model.zombie;
+/**
+ * Heavy metal-bucket zombie with high health and 50% resistance to frost slow effects.
+ */
 
 public class BucketheadZombie extends Zombie{
     private static final double SLOW_RESISTANCE = 0.5;

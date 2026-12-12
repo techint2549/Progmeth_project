@@ -1,4 +1,7 @@
 package model;
+/**
+ * Capability interface for entities that can be chilled and slowed for a duration.
+ */
 
 public interface Slowable {
     void applySlow(double factor,double durationSeconds);

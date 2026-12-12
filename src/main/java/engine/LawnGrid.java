@@ -1,4 +1,7 @@
 package engine;
+/**
+ * Models the 5-row by 9-column backyard lawn grid and pixel-to-tile coordinate conversions.
+ */
 
 public class LawnGrid {
     public static final int ROWS = 5;

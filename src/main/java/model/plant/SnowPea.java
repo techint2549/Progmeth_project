@@ -7,6 +7,9 @@ import model.zombie.Zombie;
 
 import java.util.List;
 import java.util.Optional;
+/**
+ * Frost shooter plant that fires frozen peas to damage and slow zombies.
+ */
 
 public class SnowPea extends Plant implements Attacker {
     private static final double DAMAGE = 20.0;

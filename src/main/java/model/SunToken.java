@@ -1,4 +1,7 @@
 package model;
+/**
+ * Collectible Sun orb that falls onto the lawn and grants currency when clicked.
+ */
 
 public class SunToken {
     public static final double RADIUS = 22.0;

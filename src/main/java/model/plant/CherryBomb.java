@@ -4,6 +4,9 @@ import model.Attacker;
 import model.zombie.Zombie;
 
 import java.util.List;
+/**
+ * Instant-use explosive plant that detonates after a short fuse to deal heavy 3x3 area damage.
+ */
 
 public class CherryBomb extends Plant implements Attacker {
     private static final double BLAST_DAMAGE = 350.0;

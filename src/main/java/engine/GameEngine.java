@@ -8,6 +8,10 @@ import model.projectile.Pea;
 import model.zombie.Zombie;
 
 import java.util.*;
+/**
+ * Core pure-Java game engine managing the 5x9 lawn, sun economy, cooldowns,
+ * entity updates, wave progression, and victory or game-over states.
+ */
 
 public class GameEngine {
     public static final int STARTING_SUN = 150;

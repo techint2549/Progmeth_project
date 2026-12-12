@@ -1,4 +1,7 @@
 package model.zombie;
+/**
+ * Standard garden zombie with balanced health, speed, and bite damage.
+ */
 
 public class NormalZombie extends Zombie {
     public NormalZombie(int row, double startX, double centerY) {

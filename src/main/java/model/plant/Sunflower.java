@@ -1,6 +1,9 @@
 package model.plant;
 
 import model.SunProducer;
+/**
+ * Economy plant that implements {@link model.SunProducer} to generate +25 Sun periodically.
+ */
 
 public class Sunflower extends Plant implements SunProducer {
     private static final double PRODUCTION_INTERVAL = 6.5;

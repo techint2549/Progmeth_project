@@ -6,6 +6,9 @@ import model.zombie.Zombie;
 
 import java.util.List;
 import java.util.Optional;
+/**
+ * Abstract base class for all defensive plants placed on the 5x9 lawn grid.
+ */
 
 public abstract class Plant implements Damageable {
     private final int row;

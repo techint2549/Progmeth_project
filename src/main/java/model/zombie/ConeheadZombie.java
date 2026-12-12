@@ -1,4 +1,7 @@
 package model.zombie;
+/**
+ * Armored zombie wearing a traffic cone that absorbs initial damage before body health decreases.
+ */
 
 public class ConeheadZombie extends Zombie{
     private double coneArmor = 80.0;

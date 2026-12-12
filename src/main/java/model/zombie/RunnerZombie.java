@@ -1,4 +1,7 @@
 package model.zombie;
+/**
+ * Fast-moving sprinter zombie that pressures lightly defended lanes.
+ */
 
 public class RunnerZombie extends Zombie{
     public RunnerZombie(int row, double startX, double centerY) {
