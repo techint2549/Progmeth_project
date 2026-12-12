@@ -19,7 +19,7 @@ import javafx.scene.text.TextAlignment;
  * Renders the 5x9 backyard lawn, stylized plants, zombies, peas, suns, and overlays
  * onto a JavaFX {@link GraphicsContext}.
  */
-public class PvZCanvasRenderer {
+public class GardenGuardCanvasRenderer {
 
     /**
      * Draws one complete frame of the game world onto the canvas.

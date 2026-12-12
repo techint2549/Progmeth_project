@@ -41,8 +41,7 @@ tasks.javadoc {
 }
 
 tasks.register<Jar>("fatJar") {
-    archiveBaseName.set("garden-guard-pvz")
-    archiveClassifier.set("all")
+    archiveFileName.set("GardenGuard.jar")
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     manifest {
         attributes["Main-Class"] = "ui.Launcher"

@@ -27,11 +27,11 @@ import java.util.Map;
 /**
  * Main JavaFX application window for Garden Guard (Plants vs. Zombies OOP Edition).
  */
-public class PvZApp extends Application {
+public class GardenGuardApp extends Application {
 
     private GameEngine engine;
     private SoundManager soundManager;
-    private PvZCanvasRenderer renderer;
+    private GardenGuardCanvasRenderer renderer;
 
     private PlantType selectedPlant = PlantType.SUNFLOWER;
     private boolean shovelMode = false;
@@ -57,7 +57,7 @@ public class PvZApp extends Application {
     @Override
     public void start(Stage stage) {
         soundManager = new SoundManager();
-        renderer = new PvZCanvasRenderer();
+        renderer = new GardenGuardCanvasRenderer();
         initEngine();
 
         Canvas canvas = buildLawnCanvas();
@@ -68,12 +68,12 @@ public class PvZApp extends Application {
         root.setCenter(canvas);
 
         Scene scene = new Scene(root);
-        URL cssUrl = getClass().getResource("/styles/pvz.css");
+        URL cssUrl = getClass().getResource("/styles/garden-guard.css");
         if (cssUrl != null) {
             scene.getStylesheets().add(cssUrl.toExternalForm());
         }
 
-        stage.setTitle("Garden Guard — Plants vs. Zombies");
+        stage.setTitle("Garden Guard");
         stage.setScene(scene);
         stage.setResizable(false);
         stage.show();

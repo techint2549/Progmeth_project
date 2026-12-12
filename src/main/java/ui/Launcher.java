@@ -10,11 +10,11 @@ public final class Launcher {
     }
 
     /**
-     * Delegates application startup to {@link PvZApp#main(String[])}.
+     * Delegates application startup to {@link GardenGuardApp#main(String[])}.
      *
      * @param args command-line arguments
      */
     public static void main(String[] args) {
-        PvZApp.main(args);
+        GardenGuardApp.main(args);
     }
 }
